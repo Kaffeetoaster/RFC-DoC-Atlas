@@ -114,7 +114,7 @@ def draw_resource_despawns(json_config):
 
             new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
             old_img = Image.open(path_art)
-            deletion_img = Image.open("Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))
@@ -192,7 +192,7 @@ def draw_feature_despawns(json_config):
             text = f"{year} \n {feature_info['Description']}"
             new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
             old_img = Image.open(path_art)
-            deletion_img = Image.open("Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))

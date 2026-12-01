@@ -26,7 +26,7 @@ def create_tooltip_info():
                 res_tile_info[k] = v
         res[tuple_to_string(transform_coordinates(key))] = res_tile_info
         
-    with open("json/tooltip_info.json", "w") as f:
+    with open(config.OUTPUT_PATH / "json/tooltip_info.json", "w") as f:
         json.dump(res, f, indent=2)
 
 
