@@ -120,12 +120,13 @@ for file in Path(config.INPUT_PATH.parent.parent.parent / "Assets/XML/Text").glo
     dTextXML |= dTextXML_temp
     print(f"Loaded {len(dTextXML_temp)} Text XML entries from {file.name}")
 
-
+# load Warlords text
 for file in Path(config.INPUT_PATH.parent.parent.parent / "Warlords/Assets/XML/Text").glob("*.xml"):
     dTextXML_temp= parse_xml_file(file)
     dTextXML |= dTextXML_temp
     print(f"Loaded {len(dTextXML_temp)} Warlords Text XML entries from {file.name}")
-    
+
+# load Beyond the Sword text
 for file in Path(config.INPUT_PATH.parent.parent.parent / "Beyond the Sword/Assets/XML/Text").glob("*.xml"):   
     dTextXML_temp= parse_xml_file(file)
     dTextXML |= dTextXML_temp

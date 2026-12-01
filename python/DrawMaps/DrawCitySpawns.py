@@ -19,7 +19,7 @@ def drawCityspawn(city, json_config):
     
     text = f"{spawn_year}{conditional} \n {City_name} \n {iPopulation} pop, {iUnits} unit(s)"
     
-    path_art = config.INPUT_PATH.parent.parent.parent.parent/ "Art Assets/Art/Interface/Buttons/Actions/Foundcity.dds"
+    path_art = config.INPUT_PATH.parent.parent.parent/ "Assets/Art/interface/buttons/actions/foundcity.dds"
     old_img = Image.open(path_art)
     new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
     if old_img.size == (64,64):

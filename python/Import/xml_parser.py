@@ -154,7 +154,7 @@ def convert_button_image(button_info, new_filename):
         except Exception:
             # try in base extracted archive
             try:
-                img = Image.open(config.INPUT_PATH.parent.parent.parent.parent/ "Art Assets" / input_path_part)
+                img = Image.open(config.INPUT_PATH.parent.parent.parent/ "Assets" / input_path_part)
                 img.load()
             except Exception as e:
                     print(f"Error occurred while opening {input_path_part}: {e}")
