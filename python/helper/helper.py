@@ -1,16 +1,17 @@
-from python.consts import *
+
 
 import time
 
 
-def transform_coordinates(coor, new_width = iWorldX, new_height = iWorldY, offset = (0,0)):
+
+def transform_coordinates(coor, new_width = 150, new_height = 80, offset = (0,0)):
     # assumes coordinates in (x,y) format with (0,0) at bottom left
     # and with Map Width and Height of iWorldX and iWorldY, which are 150 and 80 base values
     # transforms to smaller map with new_Width and new_Height
     x, y = coor
     return (x + offset[0], new_height - 1 - y - offset[1])
 
-def transform_area_coordinates(area, new_width = iWorldX, new_height = iWorldY, offset = (0,0)):
+def transform_area_coordinates(area, new_width = 150, new_height = 80, offset = (0,0)):
     (x_min,y_min), (x_max, y_max) = area
     TL_transformed = transform_coordinates((x_min, y_min), new_width, new_height, offset)
     BR_transformed = transform_coordinates((x_max, y_max), new_width, new_height, offset)
