@@ -36,8 +36,6 @@ def create_master_map(image_path,output_path):
     offset =  (Dim_Y*Tile_Size- ingame_tile_size*ingame_dim_y )/2
 
     img = Image.open(image_path)
-    # delete black borders, if any, and scale the image to ingame size
-    img = delete_black_borders(img)
     img = img.resize((ingame_dim_x*ingame_tile_size, ingame_dim_y*ingame_tile_size), Image.Resampling.LANCZOS)
     res = Image.new("RGBA", (Dim_X*Tile_Size, Dim_Y*Tile_Size), (0, 0, 0, 0))
     res.paste(img, (0, int(offset)))
