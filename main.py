@@ -65,19 +65,7 @@ if __name__ == "__main__":
     with open(OUTPUT_PATH / "json/map_config.json", "w") as f:
         json.dump(map_config, f, indent=2)
 
-### json config file for map layers ###
-    layers_config = {
-        "Grid": [],
-        "Birth and Stability": [],
-        "Religion": [],
-        "Geography": [],
-        "Locations": [],
-        "Scenario Culture": []
-    }
-### json config file for map markers ###
-    markers_config ={
-        "spawns_and_despawns": []  
-    }    
+   
 #### json file for Map Objects (layers and markers alike) ###
     MapObjects_config = []
     
@@ -124,12 +112,7 @@ if __name__ == "__main__":
 
 
 
-### save json config files for layers and markers ###
-    with open(OUTPUT_PATH / "json/layers.json", "w") as f:           
-        json.dump(layers_config, f, indent = 2)
-        
-    with open(OUTPUT_PATH / "json/markers.json", "w") as f:
-        json.dump(markers_config, f, indent=2)
+### save json config files for map Objects ###
     
     with open(OUTPUT_PATH / "json/MapObjects.json", "w") as f:
         json.dump(MapObjects_config, f, indent=2)
