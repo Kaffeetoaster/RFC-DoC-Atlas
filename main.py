@@ -87,7 +87,7 @@ if __name__ == "__main__":
         image_height=PLOT_SIZE_PX * PLOT_DIM_Y,
         tiles_x=PLOT_DIM_X,
         tiles_y=PLOT_DIM_Y,
-        output_path=OUTPUT_PATH / "maps/tile_outline_cropped.png",
+        output_path=OUTPUT_PATH / "maps/tile_outline_cropped.webp",
         json_config = MapObjects_config
     )
 

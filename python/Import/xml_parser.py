@@ -135,7 +135,7 @@ def convert_button_image(button_info, new_filename):
     # fix file path, save it on config.OUTPUT_PATH and return the new path
     if button_info == "" or button_info is None:
         logger.warning(f"No button info for {new_filename}, skipping image conversion.")
-        return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.png"
+        return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.webp"
     #print(f"Converting button image for {new_filename} with button info {button_info}")
     if type(button_info) is list:
             img = load_from_atlas(button_info)
@@ -159,8 +159,8 @@ def convert_button_image(button_info, new_filename):
             except Exception as e:
                     print(f"Error occurred while opening {input_path_part}: {e}")
                     return ""
-    output_path = config.OUTPUT_PATH / f"Assets/Art/Interface/Buttons/{new_filename}.png"
-    img.save(output_path)
+    output_path = config.OUTPUT_PATH / f"Assets/Art/Interface/Buttons/{new_filename}.webp"
+    img.save(output_path, lossless=True)
     return output_path
 
 

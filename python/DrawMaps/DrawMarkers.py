@@ -81,10 +81,10 @@ def draw_resource_spawns(json_config):
         bonus_category = getBonusCategory(iresource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
-            img.save(new_path)
+            img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        coords, 
                                        year, 
@@ -102,7 +102,7 @@ def draw_resource_despawns(json_config):
     for coords, event in dRemovedResourcesDictExtended.items():
         year = str(event[0])
         if event[1] is None:
-            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.webp"
             bonus_type = None
             bonus_category = None
         else:
@@ -112,14 +112,14 @@ def draw_resource_despawns(json_config):
             bonus_category = getBonusCategory(iresource)
             path_art = resource_info["ArtDefineTag"]
 
-            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.webp"
             old_img = Image.open(path_art)
-            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.webp")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))
             old_img.paste(deletion_img, (0,0), deletion_img)
-            old_img.save(new_path)
+            old_img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        coords, 
                                        year, 
@@ -141,10 +141,10 @@ def draw_civ_spawn_resources(json_config):
         bonus_category = getBonusCategory(iresource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
-            img.save(new_path)
+            img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
@@ -166,10 +166,10 @@ def draw_feature_spawns(json_config):
         text = f"{year} \n {feature_info['Description']}"
         path_art = feature_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
-            img.save(new_path)
+            img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
@@ -183,21 +183,21 @@ def draw_feature_despawns(json_config):
     for (x,y), event in dRemovedFeaturesDictExtended.items():
         year = str(event[0])
         if event[1] is None:
-            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.webp"
             text = f"{year} \n Unknown feature"
         else:
             ifeature = event[1]
             feature_info = LFeatureXML[ifeature]
             path_art = feature_info["ArtDefineTag"]
             text = f"{year} \n {feature_info['Description']}"
-            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.webp"
             old_img = Image.open(path_art)
-            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.webp")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))
             old_img.paste(deletion_img, (0,0), deletion_img)
-            old_img.save(new_path)
+            old_img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
@@ -215,10 +215,10 @@ def draw_terrain_changes(json_config):
         text = f"{year} \n {terrain_info['Description']}"
         path_art = terrain_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
         if old_img.size == (64,64):
             img = old_img.crop((4,4,59,59))
-            img.save(new_path)
+            img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
@@ -237,12 +237,12 @@ def draw_plot_changes(json_config):
         
         if old_img.size == (64,64):
             img = old_img.crop((4,4,59,59))
-            img.save(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png")
+            img.save(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.webp", lossless=True)
 
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png").relative_to(OUTPUT_PATH), 
+                                       Path(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.webp").relative_to(OUTPUT_PATH), 
                                        category = "Markers", 
                                        subcategory = "Plot changes", 
                                        bSpawn=True)    
@@ -258,10 +258,10 @@ def draw_region_based_resource_spawns(json_config):
         bonus_category = getBonusCategory(iResource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
-            img.save(new_path)
+            img.save(new_path, lossless=True)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
@@ -283,10 +283,10 @@ def draw_start_resources(json_config):
             bonus_category = getBonusCategory(iResource)
             path_art = resource_info["ArtDefineTag"]
             old_img = Image.open(path_art)
-            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
             if old_img.size == (64,64):
                 img = old_img.crop((3,3,60,60))
-                img.save(new_path)
+                img.save(new_path, lossless=True)
             text = ""
             add_marker_to_MapObject_config(json_config, 
                                            (x,PLOT_DIM_Y-1-y), 

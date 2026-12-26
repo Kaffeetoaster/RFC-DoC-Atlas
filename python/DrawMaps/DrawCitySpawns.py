@@ -21,10 +21,10 @@ def drawCityspawn(city, json_config):
     
     path_art = INPUT_PATH.parent.parent.parent/ "Assets/Art/interface/buttons/actions/foundcity.dds"
     old_img = Image.open(path_art)
-    new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+    new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
     if old_img.size == (64,64):
         img = old_img.crop((3,3,60,60))
-        img.save(new_path)
+        img.save(new_path, lossless=True)
     
     add_marker_to_MapObject_config(json_config,
                                    location, 

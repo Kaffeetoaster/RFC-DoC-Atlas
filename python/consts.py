@@ -77,7 +77,7 @@ for key, gen in gens:
 
 ### load xml infos ###
 
-## load xml resource infos and convert images to png for web usage
+## load xml resource infos and convert images to webp for web usage
 # version
 LVersionXML = parse_xml_file(config.INPUT_PATH / "Assets/XML/GlobalDefinesVersion.xml")
 print(f"Loaded Version")
@@ -143,7 +143,7 @@ for file in Path(config.INPUT_PATH / "Assets/XML/Text/DynamicNames").glob("*.xml
     dTextXML |= dTextXML_temp
     print(f"Loaded {len(dTextXML_temp)} Dynamic Names Text XML entries from {file.name}")
 
-### load xml resource infos and convert images to png for web usage
+### load xml resource infos and convert images to webp for web usage
 update_all_infos(LBonusXML, dArtXML, dTextXML)
 update_all_infos(LFeatureXML, dArtXML, dTextXML)
 update_all_infos(LTerrainXML, dArtXML, dTextXML)
