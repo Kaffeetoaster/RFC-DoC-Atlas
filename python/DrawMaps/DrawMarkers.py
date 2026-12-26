@@ -44,7 +44,7 @@ def update_resource_despawn():
             dRemovedResourcesDictExtended[(x,y)] = (event, iresource)    
         else:
             # otherwise its just the starting resource that despawns
-            dRemovedResourcesDictExtended[(x,y)] = (event, dTileMap[(x, iWorldY-1-y)].get("bonus", None))
+            dRemovedResourcesDictExtended[(x,y)] = (event, dTileMap[(x, PLOT_DIM_Y-1-y)].get("bonus", None))
     return dRemovedResourcesDictExtended
 
 def update_feature_despawn():
@@ -56,7 +56,7 @@ def update_feature_despawn():
             dRemovedFeaturesDictExtended[(x,y)] = (event, ifeature)
         else:
             # otherwise its just the starting feature that despawns
-            dRemovedFeaturesDictExtended[(x,y)] = (event, dTileMap[(x, iWorldY-1-y)].get("feature", None))
+            dRemovedFeaturesDictExtended[(x,y)] = (event, dTileMap[(x, PLOT_DIM_Y-1-y)].get("feature", None))
     return dRemovedFeaturesDictExtended
 
 def update_Spawn_resources():
@@ -289,7 +289,7 @@ def draw_start_resources(json_config):
                 img.save(new_path)
             text = ""
             add_marker_to_MapObject_config(json_config, 
-                                           (x,iWorldY-1-y), 
+                                           (x,PLOT_DIM_Y-1-y), 
                                            text, 
                                            Path(new_path).relative_to(OUTPUT_PATH), 
                                            category = "Resource spawns and despawns", 

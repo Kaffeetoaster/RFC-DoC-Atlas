@@ -59,7 +59,7 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
             ]
             for (nx, ny), (lx1, ly1, lx2, ly2), side in check_configs:
                 
-                neighbor_region = dTileMap.get((nx % iWorldX, ny), {}).get(region_type)
+                neighbor_region = dTileMap.get((nx % PLOT_DIM_X, ny), {}).get(region_type)
                 is_other_region = neighbor_region != region
 
                 if is_other_region:
@@ -94,7 +94,7 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
     
         
     # create image and draw
-    img = Image.new("RGBA", (int(iWorldX * tile_size), int(iWorldY * tile_size)), (0, 0, 0, 0))
+    img = Image.new("RGBA", (int(PLOT_DIM_X * tile_size), int(PLOT_DIM_Y * tile_size)), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     # fill tiles with respective region color
     for region, tiles in dRegionTiles.items():

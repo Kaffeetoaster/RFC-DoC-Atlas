@@ -33,7 +33,7 @@ def draw_religion_map(iReligion, json_config):
 	display_name = LReligionXML[iReligion].get("Description")
 	print(display_name)
 	
-	image = Image.new("RGBA", (iWorldX, iWorldY), (0, 0, 0, 0))
+	image = Image.new("RGBA", (PLOT_DIM_X, PLOT_DIM_Y), (0, 0, 0, 0))
 	pixels = image.load()
 	
 	for (x, y), spread_factor_type in iterate_religion_spread_factors(iReligion):

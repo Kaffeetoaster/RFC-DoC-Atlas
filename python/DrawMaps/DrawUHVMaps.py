@@ -62,7 +62,7 @@ def DrawUHVMaps(json_config):
         line_width = 5
         category = "Locations"  
            
-        img = Image.new("RGBA", (int(iWorldX * PLOT_SIZE_PX), int(iWorldY * PLOT_SIZE_PX)), (0, 0, 0, 0))
+        img = Image.new("RGBA", (int(PLOT_DIM_X * PLOT_SIZE_PX), int(PLOT_DIM_Y * PLOT_SIZE_PX)), (0, 0, 0, 0))
         # transform coordinates
         area= transform_area_coordinates(area)
         exceptions = [transform_coordinates(coor) for coor in exceptions]

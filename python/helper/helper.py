@@ -6,7 +6,7 @@ from config import PLOT_DIM_X, PLOT_DIM_Y
 
 def transform_coordinates(coor, new_width = PLOT_DIM_X, new_height = PLOT_DIM_Y, offset = (0,0)):
     # assumes coordinates in (x,y) format with (0,0) at bottom left
-    # and with Map Width and Height of iWorldX and iWorldY, which are 150 and 80 base values
+    # and with Map Width and Height of PLOT_DIM_X and PLOT_DIM_Y, which are 150 and 80 base values
     # transforms to smaller map with new_Width and new_Height
     x, y = coor
     return (x + offset[0], new_height - 1 - y - offset[1])

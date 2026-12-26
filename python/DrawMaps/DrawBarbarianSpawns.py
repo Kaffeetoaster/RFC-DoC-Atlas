@@ -24,7 +24,7 @@ def drawBarbarianSpawn(BarbarianSpawn, json_config, spawn_id):
         color = LCivXML[iOwner]["Color"].get("ColorTypePrimary", (0, 0, 0, 200))  # Default to black if not found
     line_width = 5
         
-    img = Image.new("RGBA", (int(iWorldX * PLOT_SIZE_PX), int(iWorldY * PLOT_SIZE_PX)), (0, 0, 0, 0))
+    img = Image.new("RGBA", (int(PLOT_DIM_X * PLOT_SIZE_PX), int(PLOT_DIM_Y * PLOT_SIZE_PX)), (0, 0, 0, 0))
     # transform coordinates
     area= transform_area_coordinates(spawn_area)
     

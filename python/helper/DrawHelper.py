@@ -4,7 +4,7 @@ from python.helper.helper import *
 
 import colorsys
 from PIL import Image, ImageDraw
-
+from config import PLOT_SIZE_PX
 
 def get_area_outline(rect_coords, exceptions, tile_size, line_strength):
     """

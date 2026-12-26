@@ -39,7 +39,7 @@ def draw_birth_map(json_config, iCiv, area, exceptions, folder,line_width, iPeri
     print(f"Drawing birth map for {name}... ")
 
     # draw fill in and outlines
-    img = Image.new("RGBA", (iWorldX * PLOT_SIZE_PX, iWorldY * PLOT_SIZE_PX), (0, 0, 0, 0))
+    img = Image.new("RGBA", (PLOT_DIM_X * PLOT_SIZE_PX, PLOT_DIM_Y * PLOT_SIZE_PX), (0, 0, 0, 0))
 
     area= transform_area_coordinates(area)
     exceptions = [transform_coordinates(coor) for coor in exceptions]

@@ -89,7 +89,7 @@ def iterate_plot_types(identifier, settler_values, war_values, core_func):
 		##if iTerrainValue == 2:
 		##	yield (x, y), PEAK
 			
-		if iTerrainValue != "PLOT_OCEAN" and core_func(identifier, (x, iWorldY-1-y)):
+		if iTerrainValue != "PLOT_OCEAN" and core_func(identifier, (x, PLOT_DIM_Y-1-y)):
 			yield (x, y), CORE
 		
 		elif iSettlerValue  is not None and iSettlerValue  > 0:
@@ -110,7 +110,7 @@ def draw_stability_map(civ_name, period_name, values, json_config):
 	display_name = display_name + " (stability)"
 	print(f"Drawing stability map for {display_name}")
 
-	image = Image.new("RGBA", (iWorldX, iWorldY), (0, 0, 0, 0))
+	image = Image.new("RGBA", (PLOT_DIM_X, PLOT_DIM_Y), (0, 0, 0, 0))
 	pixels = image.load()
 	
 	for (x, y), plot_type in values:

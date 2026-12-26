@@ -9,7 +9,7 @@ def DrawCultureMap(layers_config, scenario_name):
 	print(scenario_name)
 	display_name = scenario_name.replace("RFC_", "")
 	display_name = display_name[:-2] + " " + display_name[-2:] 
-	image = Image.new("RGBA", (iWorldX, iWorldY), (0, 0, 0, 0))
+	image = Image.new("RGBA", (PLOT_DIM_X, PLOT_DIM_Y), (0, 0, 0, 0))
 	pixels = image.load()
 	
 	for (x, y), tile_info in dTileMap.items():
