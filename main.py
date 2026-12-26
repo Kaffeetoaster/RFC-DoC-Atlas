@@ -17,7 +17,7 @@ from python.DrawMaps.DrawGeograpyhMaps import *
 from python.DrawMaps.DrawScenarioCultureMaps import *
 from python.DrawMaps.CreateTooltipInfo import *
 
-from config import OUTPUT_PATH, PLOT_DIM_X, PLOT_DIM_Y, PLOT_SIZE_PX
+from config import OUTPUT_PATH, PLOT_DIM_X, PLOT_DIM_Y, PLOT_SIZE_PX, MAP_TILE_SIZE_PX, MAP_DIM_X, MAP_DIM_Y, ZOOM_LEVEL_FACTORS
 import json
 import logging
 
@@ -43,6 +43,27 @@ if __name__ == "__main__":
     header_info["last_update"] = f"last Atlas update: {time.strftime('%Y-%m-%d %H:%M')}"
     with open(OUTPUT_PATH / "about/about.json", "w") as f:
         json.dump(header_info, f, indent=2)
+
+### json config file for the map constants  ###
+    # map image size in px at zoom 0, the leaflet coordinate space
+    map_width_px = MAP_DIM_X * MAP_TILE_SIZE_PX * ZOOM_LEVEL_FACTORS[0]
+    map_height_px = MAP_DIM_Y * MAP_TILE_SIZE_PX * ZOOM_LEVEL_FACTORS[0]
+    map_config = {
+        "PLOT_DIM_X": PLOT_DIM_X,
+        "PLOT_DIM_Y": PLOT_DIM_Y,
+        "PLOT_SIZE_PX": PLOT_SIZE_PX,
+        "MAP_DIM_X": MAP_DIM_X,
+        "MAP_DIM_Y": MAP_DIM_Y,
+        "MAP_TILE_SIZE_PX": MAP_TILE_SIZE_PX,
+        "MAP_WIDTH_PX": map_width_px,
+        "MAP_HEIGHT_PX": map_height_px,
+        # vertical padding between the map image border and the game world
+        "MAP_OFFSET_PX": (map_height_px - PLOT_DIM_Y * PLOT_SIZE_PX) / 2,
+        "MIN_ZOOM": min(ZOOM_LEVEL_FACTORS),
+        "MAX_ZOOM": max(ZOOM_LEVEL_FACTORS),
+    }
+    with open(OUTPUT_PATH / "json/map_config.json", "w") as f:
+        json.dump(map_config, f, indent=2)
 
 ### json config file for map layers ###
     layers_config = {
