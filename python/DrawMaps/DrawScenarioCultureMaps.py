@@ -3,7 +3,7 @@ from turtle import color
 from python.consts import *
 from python.helper.helper import *
 
-import config
+from config import OUTPUT_PATH, PLOT_SIZE_PX
 
 def DrawCultureMap(layers_config, scenario_name):
 	print(scenario_name)
@@ -26,7 +26,7 @@ def DrawCultureMap(layers_config, scenario_name):
 	image, offset = crop_image_to_content(image)  # Crop to content
 	
 	w,h = image.size
-	image = image.resize((int(w * TILE_SIZE), int(h * TILE_SIZE)), resample=Image.Resampling.NEAREST)
+	image = image.resize((int(w * PLOT_SIZE_PX), int(h * PLOT_SIZE_PX)), resample=Image.Resampling.NEAREST)
 	image_path = config.OUTPUT_PATH / "maps/layers/Culture" / f"{scenario_name}.webp"
 	image.save(image_path, "WEBP", quality=80, method=6)  # Save as WebP with good compression
 	

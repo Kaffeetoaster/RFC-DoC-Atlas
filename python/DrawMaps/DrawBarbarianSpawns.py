@@ -2,7 +2,8 @@ from python.consts import *
 from python.helper.helper import *
 
 from python.helper.DrawHelper import *
-import config
+from config import PLOT_SIZE_PX, OUTPUT_PATH
+
 
 from PIL import Image
 from pathlib import Path
@@ -23,7 +24,7 @@ def drawBarbarianSpawn(BarbarianSpawn, json_config, spawn_id):
         color = LCivXML[iOwner]["Color"].get("ColorTypePrimary", (0, 0, 0, 200))  # Default to black if not found
     line_width = 5
         
-    img = Image.new("RGBA", (int(iWorldX * TILE_SIZE), int(iWorldY * TILE_SIZE)), (0, 0, 0, 0))
+    img = Image.new("RGBA", (int(iWorldX * PLOT_SIZE_PX), int(iWorldY * PLOT_SIZE_PX)), (0, 0, 0, 0))
     # transform coordinates
     area= transform_area_coordinates(spawn_area)
     
@@ -34,10 +35,10 @@ def drawBarbarianSpawn(BarbarianSpawn, json_config, spawn_id):
     draw_outlines_for_area(area, exceptions, color_outline, line_width, img)
     
     layer_img, offset = crop_image_to_content(img)  # Crop to content
-    offset = (offset[0] // TILE_SIZE, offset[1] // TILE_SIZE)
+    offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
     filename = f"maps/layers/Barbarians/{start_year}_{end_year}_{'_'.join([str(x) for x in spawn_area])}_{interval}_{pattern}"
-    image_path = config.OUTPUT_PATH / f"{filename}.webp"
+    image_path = OUTPUT_PATH / f"{filename}.webp"
     layer_img.save(image_path)
     
     
@@ -58,7 +59,7 @@ def drawBarbarianSpawn(BarbarianSpawn, json_config, spawn_id):
                         category = "Barbarian spawns and City spawns",
                         subcategory = "Barbarian Spawns",
                         time_frame = (start_year, end_year),
-                        image_path = Path(image_path).relative_to(config.OUTPUT_PATH),
+                        image_path = Path(image_path).relative_to(OUTPUT_PATH),
                         image_size = layer_img.size,
                         offset = offset,
                         id = spawn_id

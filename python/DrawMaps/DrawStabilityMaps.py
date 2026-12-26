@@ -1,7 +1,8 @@
 from python.consts import *
 from python.helper.helper import *
 from python.Import.load_csv import *
-import config
+
+from config import PLOT_SIZE_PX, INPUT_PATH, OUTPUT_PATH
 
 
 import os
@@ -11,7 +12,7 @@ from PIL import Image
 from pathlib import Path
 
 def get_full_path(path):
-	return config.INPUT_PATH / "Assets/Maps" / path
+	return INPUT_PATH / "Assets/Maps" / path
 
 
 def map_exists(file_path):
@@ -118,17 +119,17 @@ def draw_stability_map(civ_name, period_name, values, json_config):
 	image, offset = crop_image_to_content(image)  # Crop to content
 	
 	w,h = image.size
-	image = image.resize((int(w * TILE_SIZE), int(h * TILE_SIZE)), resample=Image.Resampling.NEAREST)
+	image = image.resize((int(w * PLOT_SIZE_PX), int(h * PLOT_SIZE_PX)), resample=Image.Resampling.NEAREST)
 	
 	if period_name != "":
 		filename = f"Periods/{civ_name.replace(' ', '_')}_{period_name}"
 	else:
 		filename = civ_name.replace(' ', '_')
 	
-	image_path = config.OUTPUT_PATH / "maps/layers/Stability" / f"{filename}.webp"
+	image_path = OUTPUT_PATH / "maps/layers/Stability" / f"{filename}.webp"
 	#print(image_path)
 	image.save(image_path)
-	add_layer_to_MapObject_config(json_config, category="Birth and Stability", subcategory=display_name, image_path=Path(image_path).relative_to(config.OUTPUT_PATH), image_size=image.size, offset=offset)
+	add_layer_to_MapObject_config(json_config, category="Birth and Stability", subcategory=display_name, image_path=Path(image_path).relative_to(OUTPUT_PATH), image_size=image.size, offset=offset)
 
 def draw_stability_map_for_civ(iCiv,json_config):
 	civ_name = LCivXML[iCiv].get("ShortDescription")

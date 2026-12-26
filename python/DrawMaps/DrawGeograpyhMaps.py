@@ -1,7 +1,7 @@
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-import config
+from config import OUTPUT_PATH
 
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -117,7 +117,7 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
             filename = "region_land.webp"
         else:
             filename = "region_water.webp"
-    img_path = config.OUTPUT_PATH / f"maps/layers/Geography/{filename}"
+    img_path = OUTPUT_PATH / f"maps/layers/Geography/{filename}"
     img.save(img_path, "WEBP", quality=80, method=6)  # Save as WebP with good compression
 
     
@@ -136,7 +136,7 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
                             config_list = json_config,
                             category = "Geography",
                             subcategory = display_name,
-                            image_path = Path(img_path).relative_to(config.OUTPUT_PATH),
+                            image_path = Path(img_path).relative_to(OUTPUT_PATH),
                             image_size = img.size
                             )
 
@@ -145,8 +145,8 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
 
 
 def DrawGeographyMaps(json_config):
-    DrawRegionMap(json_config, region_type="region", bOnlyLand=True, tile_size=TILE_SIZE, line_strength=3)
-    DrawRegionMap(json_config, region_type="region", bOnlyLand=False, tile_size=TILE_SIZE, line_strength=3)
-    DrawRegionMap(json_config, region_type="landmass",bOnlyLand=True, tile_size=TILE_SIZE, line_strength=3)
-    DrawRegionMap(json_config, region_type="continent", bOnlyLand=True, tile_size=TILE_SIZE, line_strength=5)
+    DrawRegionMap(json_config, region_type="region", bOnlyLand=True, tile_size=PLOT_SIZE_PX, line_strength=3)
+    DrawRegionMap(json_config, region_type="region", bOnlyLand=False, tile_size=PLOT_SIZE_PX, line_strength=3)
+    DrawRegionMap(json_config, region_type="landmass",bOnlyLand=True, tile_size=PLOT_SIZE_PX, line_strength=3)
+    DrawRegionMap(json_config, region_type="continent", bOnlyLand=True, tile_size=PLOT_SIZE_PX, line_strength=5)
     

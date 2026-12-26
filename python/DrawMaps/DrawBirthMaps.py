@@ -1,8 +1,7 @@
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-import config
-
+from config import PLOT_SIZE_PX, OUTPUT_PATH
 
 
 
@@ -40,7 +39,7 @@ def draw_birth_map(json_config, iCiv, area, exceptions, folder,line_width, iPeri
     print(f"Drawing birth map for {name}... ")
 
     # draw fill in and outlines
-    img = Image.new("RGBA", (iWorldX * TILE_SIZE, iWorldY * TILE_SIZE), (0, 0, 0, 0))
+    img = Image.new("RGBA", (iWorldX * PLOT_SIZE_PX, iWorldY * PLOT_SIZE_PX), (0, 0, 0, 0))
 
     area= transform_area_coordinates(area)
     exceptions = [transform_coordinates(coor) for coor in exceptions]
@@ -54,15 +53,15 @@ def draw_birth_map(json_config, iCiv, area, exceptions, folder,line_width, iPeri
     
     
     img, offset = crop_image_to_content(img)  # Crop to content
-    offset = (offset[0] // TILE_SIZE, offset[1] // TILE_SIZE)
+    offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
-    image_path = config.OUTPUT_PATH / folder / f"{filename}.webp"
+    image_path = OUTPUT_PATH / folder / f"{filename}.webp"
     img.save(image_path)
 
     add_layer_to_MapObject_config(config_list = json_config,
                             category = category,
                             subcategory = name,
-                            image_path = Path(image_path).relative_to(config.OUTPUT_PATH),
+                            image_path = Path(image_path).relative_to(OUTPUT_PATH),
                             image_size = img.size,
                             offset = offset
                             )

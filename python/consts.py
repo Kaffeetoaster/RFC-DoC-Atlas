@@ -170,4 +170,4 @@ plot_colors = {
     MINORITY: (255, 220, 115, 150),
 }
 
-TILE_SIZE = 32
+

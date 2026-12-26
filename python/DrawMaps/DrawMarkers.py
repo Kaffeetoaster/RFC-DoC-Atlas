@@ -1,6 +1,6 @@
 from python.consts import *
 from python.helper.helper import *
-import config
+from config import OUTPUT_PATH
 
 from PIL import Image, ImageDraw
 from pathlib import Path
@@ -81,14 +81,14 @@ def draw_resource_spawns(json_config):
         bonus_category = getBonusCategory(iresource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
             img.save(new_path)
         add_marker_to_MapObject_config(json_config, 
                                        coords, 
                                        year, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Resource spawns and despawns", 
                                        subcategory = "Resource spawns", 
                                        bSpawn=True, 
@@ -102,7 +102,7 @@ def draw_resource_despawns(json_config):
     for coords, event in dRemovedResourcesDictExtended.items():
         year = str(event[0])
         if event[1] is None:
-            new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
             bonus_type = None
             bonus_category = None
         else:
@@ -112,9 +112,9 @@ def draw_resource_despawns(json_config):
             bonus_category = getBonusCategory(iresource)
             path_art = resource_info["ArtDefineTag"]
 
-            new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
             old_img = Image.open(path_art)
-            deletion_img = Image.open(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))
@@ -123,7 +123,7 @@ def draw_resource_despawns(json_config):
         add_marker_to_MapObject_config(json_config, 
                                        coords, 
                                        year, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Resource spawns and despawns", 
                                        subcategory = "Resource despawns", 
                                        bSpawn=False, 
@@ -141,14 +141,14 @@ def draw_civ_spawn_resources(json_config):
         bonus_category = getBonusCategory(iresource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
             img.save(new_path)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Resource spawns and despawns", 
                                        subcategory = "Civ spawn Resources", 
                                        bSpawn=True, 
@@ -166,14 +166,14 @@ def draw_feature_spawns(json_config):
         text = f"{year} \n {feature_info['Description']}"
         path_art = feature_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
             img.save(new_path)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Markers", 
                                        subcategory = "Feature spawns and despawns", 
                                        bSpawn=True)
@@ -183,16 +183,16 @@ def draw_feature_despawns(json_config):
     for (x,y), event in dRemovedFeaturesDictExtended.items():
         year = str(event[0])
         if event[1] is None:
-            new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png"
             text = f"{year} \n Unknown feature"
         else:
             ifeature = event[1]
             feature_info = LFeatureXML[ifeature]
             path_art = feature_info["ArtDefineTag"]
             text = f"{year} \n {feature_info['Description']}"
-            new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_despawn.png"
             old_img = Image.open(path_art)
-            deletion_img = Image.open(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
+            deletion_img = Image.open(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Deletion.png")
 
             if old_img.size == (64,64):
                 old_img = old_img.crop((3,3,60,60))
@@ -201,7 +201,7 @@ def draw_feature_despawns(json_config):
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Markers", 
                                        subcategory = "Feature spawns and despawns", 
                                        bSpawn=False)
@@ -215,14 +215,14 @@ def draw_terrain_changes(json_config):
         text = f"{year} \n {terrain_info['Description']}"
         path_art = terrain_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
         if old_img.size == (64,64):
             img = old_img.crop((4,4,59,59))
             img.save(new_path)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Markers", 
                                        subcategory = "Terrain changes", 
                                        bSpawn=True)
@@ -237,12 +237,12 @@ def draw_plot_changes(json_config):
         
         if old_img.size == (64,64):
             img = old_img.crop((4,4,59,59))
-            img.save(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png")
+            img.save(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png")
 
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png").relative_to(config.OUTPUT_PATH), 
+                                       Path(OUTPUT_PATH / "Assets/Art/Interface/Buttons/Hill_spawn.png").relative_to(OUTPUT_PATH), 
                                        category = "Markers", 
                                        subcategory = "Plot changes", 
                                        bSpawn=True)    
@@ -258,14 +258,14 @@ def draw_region_based_resource_spawns(json_config):
         bonus_category = getBonusCategory(iResource)
         path_art = resource_info["ArtDefineTag"]
         old_img = Image.open(path_art)
-        new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+        new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
         if old_img.size == (64,64):
             img = old_img.crop((3,3,60,60))
             img.save(new_path)
         add_marker_to_MapObject_config(json_config, 
                                        (x,y), 
                                        text, 
-                                       Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                       Path(new_path).relative_to(OUTPUT_PATH), 
                                        category = "Resource spawns and despawns", 
                                        subcategory = "City in same region", 
                                        bSpawn=True, 
@@ -283,7 +283,7 @@ def draw_start_resources(json_config):
             bonus_category = getBonusCategory(iResource)
             path_art = resource_info["ArtDefineTag"]
             old_img = Image.open(path_art)
-            new_path = config.OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
+            new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.png"
             if old_img.size == (64,64):
                 img = old_img.crop((3,3,60,60))
                 img.save(new_path)
@@ -291,7 +291,7 @@ def draw_start_resources(json_config):
             add_marker_to_MapObject_config(json_config, 
                                            (x,iWorldY-1-y), 
                                            text, 
-                                           Path(new_path).relative_to(config.OUTPUT_PATH), 
+                                           Path(new_path).relative_to(OUTPUT_PATH), 
                                            category = "Resource spawns and despawns", 
                                            subcategory = "Start resources", 
                                            bSpawn=True, 

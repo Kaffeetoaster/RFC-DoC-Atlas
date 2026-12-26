@@ -3,7 +3,7 @@ from fileinput import filename
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-import config
+from config import OUTPUT_PATH, PLOT_SIZE_PX
 
 lLocations = [
     {"DisplayText": "American Congress Claims", 
@@ -62,7 +62,7 @@ def DrawUHVMaps(json_config):
         line_width = 5
         category = "Locations"  
            
-        img = Image.new("RGBA", (int(iWorldX * TILE_SIZE), int(iWorldY * TILE_SIZE)), (0, 0, 0, 0))
+        img = Image.new("RGBA", (int(iWorldX * PLOT_SIZE_PX), int(iWorldY * PLOT_SIZE_PX)), (0, 0, 0, 0))
         # transform coordinates
         area= transform_area_coordinates(area)
         exceptions = [transform_coordinates(coor) for coor in exceptions]
@@ -72,16 +72,16 @@ def DrawUHVMaps(json_config):
         draw_outlines_for_area(area, exceptions, color, line_width, img)
         
         img, offset = crop_image_to_content(img)  # Crop to content
-        offset = (offset[0] // TILE_SIZE, offset[1] // TILE_SIZE)
+        offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
         filename = f"maps/layers/Locations/{display_text.replace(" ", "_")}"
-        image_path = config.OUTPUT_PATH / f"{filename}.webp"
+        image_path = OUTPUT_PATH / f"{filename}.webp"
         img.save(image_path)
 
         add_layer_to_MapObject_config(config_list = json_config,
                             category = category,
                             subcategory = display_text,
-                            image_path = Path(image_path).relative_to(config.OUTPUT_PATH),
+                            image_path = Path(image_path).relative_to(OUTPUT_PATH),
                             image_size = img.size,
                             offset = offset
                             )

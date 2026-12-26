@@ -72,7 +72,7 @@ def draw_outlines(lines, color, line_strength, img):
 
 def draw_outlines_for_area( tArea, LExceptions, color, line_strength, img):
 
-    lines = get_area_outline(tArea, LExceptions, tile_size=int(TILE_SIZE), line_strength=line_strength)
+    lines = get_area_outline(tArea, LExceptions, tile_size=int(PLOT_SIZE_PX), line_strength=line_strength)
     draw_outlines(lines, color=color, line_strength=line_strength, img=img)
 
 def create_HatchMask(hatching_width, hatching_line_width,tile_size):
@@ -91,16 +91,16 @@ def create_HatchMask(hatching_width, hatching_line_width,tile_size):
             width=hatching_line_width*scale_factor
             )
     # scale back down to tile size
-    HATCH_MASK = HATCH_MASK.resize((int(TILE_SIZE), int(TILE_SIZE)), resample=Image.LANCZOS)
+    HATCH_MASK = HATCH_MASK.resize((int(PLOT_SIZE_PX), int(PLOT_SIZE_PX)), resample=Image.LANCZOS)
     return HATCH_MASK
 
 def fill_in_tile(x, y, color, img, Hatching = False):
-    tile_left = int(x * TILE_SIZE)
-    tile_top = int(y * TILE_SIZE)
+    tile_left = int(x * PLOT_SIZE_PX)
+    tile_top = int(y * PLOT_SIZE_PX)
     tile_color = color if len(color) == 4 else (*color, 255)
-    tile = Image.new("RGBA", (int(TILE_SIZE), int(TILE_SIZE)), tile_color)
+    tile = Image.new("RGBA", (int(PLOT_SIZE_PX), int(PLOT_SIZE_PX)), tile_color)
     if Hatching:
-        HATCH_MASK = create_HatchMask(11,2,TILE_SIZE)
+        HATCH_MASK = create_HatchMask(11,2,PLOT_SIZE_PX)
         
         img.paste(tile, (tile_left, tile_top), HATCH_MASK)
     else:

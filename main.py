@@ -17,7 +17,7 @@ from python.DrawMaps.DrawGeograpyhMaps import *
 from python.DrawMaps.DrawScenarioCultureMaps import *
 from python.DrawMaps.CreateTooltipInfo import *
 
-import config
+from config import OUTPUT_PATH, PLOT_DIM_X, PLOT_DIM_Y, PLOT_SIZE_PX
 import json
 import logging
 
@@ -37,11 +37,11 @@ if __name__ == "__main__":
 
 
 ### json for about and version info ###
-    with open(config.OUTPUT_PATH / "about/about.json", "r") as f:
+    with open(OUTPUT_PATH / "about/about.json", "r") as f:
         header_info = json.load(f)
     header_info["version"] = f"Mod version: {sModVersion}"
     header_info["last_update"] = f"last Atlas update: {time.strftime('%Y-%m-%d %H:%M')}"
-    with open(config.OUTPUT_PATH / "about/about.json", "w") as f:
+    with open(OUTPUT_PATH / "about/about.json", "w") as f:
         json.dump(header_info, f, indent=2)
 
 ### json config file for map layers ###
@@ -62,11 +62,11 @@ if __name__ == "__main__":
     
 
     create_tile_outline(
-        image_width=4800,
-        image_height=2560,
-        tiles_x=150,
-        tiles_y=80,
-        output_path=config.OUTPUT_PATH / "maps/tile_outline_cropped.png",
+        image_width=PLOT_SIZE_PX * PLOT_DIM_X,
+        image_height=PLOT_SIZE_PX * PLOT_DIM_Y,
+        tiles_x=PLOT_DIM_X,
+        tiles_y=PLOT_DIM_Y,
+        output_path=OUTPUT_PATH / "maps/tile_outline_cropped.png",
         json_config = MapObjects_config
     )
 
@@ -104,13 +104,13 @@ if __name__ == "__main__":
 
 
 ### save json config files for layers and markers ###
-    with open(config.OUTPUT_PATH / "json/layers.json", "w") as f:           
+    with open(OUTPUT_PATH / "json/layers.json", "w") as f:           
         json.dump(layers_config, f, indent = 2)
         
-    with open(config.OUTPUT_PATH / "json/markers.json", "w") as f:
+    with open(OUTPUT_PATH / "json/markers.json", "w") as f:
         json.dump(markers_config, f, indent=2)
     
-    with open(config.OUTPUT_PATH / "json/MapObjects.json", "w") as f:
+    with open(OUTPUT_PATH / "json/MapObjects.json", "w") as f:
         json.dump(MapObjects_config, f, indent=2)
 
 
