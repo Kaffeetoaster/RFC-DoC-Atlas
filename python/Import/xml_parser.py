@@ -77,88 +77,83 @@ def parse_xml_file(file_path):
     return result
 
 
-## build file index for loading with unknown capitalization
-def build_case_index(root):
-    root = Path(root).resolve()
-    index = {}
+
+def buildButtonLookup():
+    """
+    Build a lookup table for button locations. Start with the basegame, then add Warlords and BTS and then the mod.
     
-    for path in root.rglob("*"):
-        if path.is_file():
-            rel = path.relative_to(root)
-            index[str(rel).lower()] = path
+    Result should be a mapping of relative button path to exact file path.
+    """
+    paths = [
+            config.INPUT_PATH.parent.parent.parent / "Assets" , # basegame
+            config.INPUT_PATH.parent.parent.parent / "Warlords/Assets", # Warlords
+            config.INPUT_PATH.parent.parent / "Assets", # BTS
+            config.INPUT_PATH / "Assets", # Mod
+        ]
+    dict_buttonLookup = {}
+    for path in paths:
+        for file in path.rglob("*.dds"):
+            relative_path = file.relative_to(path)
+            dict_buttonLookup[str(relative_path).lower()] = str(file)
     
-    return index
+    return dict_buttonLookup
 
-print("Built file index for case-insensitive loading of files.")
-index = build_case_index(config.INPUT_PATH / "Assets")
-print(f"file index built with {len(index)} entries.")
-
-def get_path(path_str):
-    return index.get(path_str.lower(), path_str)
-
-### Resolving XML tags ###
-
-
-def load_from_atlas(atlas_info):
-
-    #print(f"loading from atlas {atlas_info[0]} with coords {atlas_info[1]}, {atlas_info[2]}")
-    if Path(atlas_info[0]).stem == "Unit_Resource_Atlas":
-        input_path_part = atlas_info[0]
-        input_path_part = Path(input_path_part).parent / Path(input_path_part).name.lower()
-        img = Image.open(config.INPUT_PATH / "Assets" / input_path_part)
-        img.load()
-        return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
-    elif Path(atlas_info[0]).stem == "BaseTerrain_TerrainFeatures_Atlas":
-        input_path_part = atlas_info[0]
-        input_path_part = Path(input_path_part).parent / Path(input_path_part).name.lower()
-        img = Image.open(config.INPUT_PATH / "Assets" / input_path_part)
-        img.load()
-        return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
-    elif Path(atlas_info[0]).stem == "Beyond the Sword_Atlas":
-        input_path_part = atlas_info[0]
-        img = Image.open(config.INPUT_PATH / "Assets" / input_path_part)
-        img.load()
-        return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
-    elif Path(atlas_info[0]).stem == "Beyond_the_Sword_Atlas":
-        input_path_part = atlas_info[0]
-        img = Image.open(config.INPUT_PATH.parent.parent / "Assets" / input_path_part)
-        img.load()
-        return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
-    else:
-
-        img = Image.open(config.INPUT_PATH.parent.parent.parent/ "Warlords/Assets" / atlas_info[0])
-        img.load()
-        return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
-   
-
-def convert_button_image(button_info, new_filename):
-    # fix file path, save it on config.OUTPUT_PATH and return the new path
-    if button_info == "" or button_info is None:
+def load_button_from_atlas(atlas_info, buttonLookup):
+    """
+    Given an atlas info, load the button image from the atlas.
+    """
+    atlas_path = buttonLookup.get(str(atlas_info[0]).lower(), "")
+    if atlas_path == "":
+        print(f"Atlas path not found for {atlas_info[0]}.")
+        return None
+    
+    img = Image.open(atlas_path)
+    return img.crop(((int(atlas_info[1])-1)*64, (int(atlas_info[2])-1)*64, int(atlas_info[1])*64, int(atlas_info[2])*64))
+    
+def convert_button_image(button_info, buttonLookup, new_filename):
+    """
+    Given button info convert the button image to webp and save it to the output path.
+    
+    Returns the new path to the button image.
+    """
+    
+    if button_info == "" or button_info is None or button_info == []:
         logger.warning(f"No button info for {new_filename}, skipping image conversion.")
         return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.webp"
-    #print(f"Converting button image for {new_filename} with button info {button_info}")
-    if type(button_info) is list:
-            img = load_from_atlas(button_info)
-            input_path_part = button_info[0]
+    
+    
+    if len(button_info)==5: # atlas info with leading comma   
+        button_info_short = button_info[2:]
+        file_path = Path(f"Art/Interface/Atlas/{Path(button_info[2]).stem}_{button_info[3]}_{button_info[4]}.webp")
+    elif len(button_info)==4: # atlas info
+        button_info_short = button_info[1:]
+        file_path = Path(f"Art/Interface/Atlas/{Path(button_info[1]).stem}_{button_info[2]}_{button_info[3]}.webp")
+    elif len(button_info)==3: # normal atlas path
+        button_info_short = button_info
+        file_path = Path(f"Art/Interface/Atlas/{Path(button_info[0]).stem}_{button_info[1]}_{button_info[2]}.webp")
+    elif len(button_info)==2: # weird path
+        button_info_short = button_info[1]
+        file_path = Path(button_info).with_suffix(".webp")
+    elif type(button_info)==str: # normal path
+        button_info_short = button_info
+        file_path = Path(button_info).with_suffix(".webp")
     else:
-        input_path_part = button_info
-        #print(f"Original input path: {input_path_part}")
-        input_path_part = get_path(input_path_part)
-        #print(f"Resolved input path: {input_path_part}")
-        
-        # try open the image from the config.INPUT_PATH
-        try:
-            img = Image.open(config.INPUT_PATH / "Assets" / input_path_part)
-            img.load()
+        logger.warning(f"Unknown button format for {button_info}, skipping image conversion.")
+        return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.webp"
 
-        except Exception:
-            # try in base extracted archive
-            try:
-                img = Image.open(config.INPUT_PATH.parent.parent.parent/ "Assets" / input_path_part)
-                img.load()
-            except Exception as e:
-                    print(f"Error occurred while opening {input_path_part}: {e}")
-                    return ""
+    if type(button_info_short) is list:
+        # load button from atlas
+        img = load_button_from_atlas(button_info_short, buttonLookup)
+        if img is None:
+            print(f"Could not load button from atlas {button_info}.")
+            return ""
+    else:
+        absolute_button_path = buttonLookup.get(str(button_info_short).lower(), "")
+        if absolute_button_path == "":
+            print(f"Button path not found for {button_info}.")
+            return ""
+        img = Image.open(absolute_button_path)
+
     output_path = config.OUTPUT_PATH / f"Assets/Art/Interface/Buttons/{new_filename}.webp"
     img.save(output_path, lossless=True)
     return output_path
@@ -169,9 +164,10 @@ def convert_button_image(button_info, new_filename):
 ## dArtXML, should be a dict of ART defines, that uses the "Type" tag as a key, and the infos as a dict.
 ## dTxtXML should be a dict of text defines, that uses the "tag" tag as a key, and the infos as a dict
 ## prepping the results of parse_xml should happen in xml_parser.py
+## button_Lookup should be a dict of button paths
 
 ### resolving xml tags ###
-def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML, dColorXML):
+def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML, dColorXML, button_Lookup):
 
     ## update description in place to english name
     description_tag = LGameObjectXML[iObject]["Description"]
@@ -200,10 +196,10 @@ def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerC
         value = art_info["Button"].split(',')
         button_info = value[2:] if len(value) > 1 else value[0]
     elif "Button" in LGameObjectXML[iObject]: # case Religion
-        button_info = LGameObjectXML[iObject].get("Button", "")
+        button_info = LGameObjectXML[iObject].get("Button", "") 
     else:
         button_info = ""
-    new_path = convert_button_image(button_info, text)
+    new_path = convert_button_image(button_info, button_Lookup, text)
     LGameObjectXML[iObject]["ArtDefineTag"] = new_path
 
     # update Color
@@ -233,5 +229,6 @@ def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerC
 def update_all_infos(LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML = None, dColorXML= None):
     # iteriere über alle Objecte (civs, religions, boni, etc.) aus der LGameObjectXML und extrahiere die Infos für alle Objecte
     # das erste object hat die ID 0, die zweite die ID 1 etc.
+    button_Lookup = buildButtonLookup()
     for iObject, dObject_info in enumerate(LGameObjectXML):
-        update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML, dColorXML)
+        update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML, dColorXML, button_Lookup)

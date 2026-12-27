@@ -233,7 +233,8 @@ def draw_plot_changes(json_config):
         iCiv = event[0]
         text = f"Inca conquerer spawn" 
         ## be careful only hill spawns are supported right now.
-        old_img = load_from_atlas(["Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds",4,1])
+        button_Lookup = buildButtonLookup()
+        old_img = load_button_from_atlas(["Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds",4,1], button_Lookup)
         
         if old_img.size == (64,64):
             img = old_img.crop((4,4,59,59))
