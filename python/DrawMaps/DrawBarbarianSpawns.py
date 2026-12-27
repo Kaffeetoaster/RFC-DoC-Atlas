@@ -2,7 +2,7 @@ from python.consts import *
 from python.helper.helper import *
 
 from python.helper.DrawHelper import *
-from config import PLOT_SIZE_PX, OUTPUT_PATH
+from config import PLOT_SIZE_PX, OUTPUT_PATH, OUTPUT_LAYERS_PATH
 
 
 from PIL import Image
@@ -37,8 +37,8 @@ def drawBarbarianSpawn(BarbarianSpawn, json_config, spawn_id):
     layer_img, offset = crop_image_to_content(img)  # Crop to content
     offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
-    filename = f"maps/layers/Barbarians/{start_year}_{end_year}_{'_'.join([str(x) for x in spawn_area])}_{interval}_{pattern}"
-    image_path = OUTPUT_PATH / f"{filename}.webp"
+    filename = f"{start_year}_{end_year}_{'_'.join([str(x) for x in spawn_area])}_{interval}_{pattern}"
+    image_path = OUTPUT_LAYERS_PATH / "Barbarians" / f"{filename}.webp"
     layer_img.save(image_path)
     
     

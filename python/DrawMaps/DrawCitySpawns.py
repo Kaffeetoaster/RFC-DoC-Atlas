@@ -1,6 +1,6 @@
 from python.consts import *
 from python.helper.helper import *
-from config import INPUT_PATH, OUTPUT_PATH
+from config import OUTPUT_PATH, OUTPUT_BUTTONS_PATH
 
 from PIL import Image
 from pathlib import Path
@@ -19,9 +19,9 @@ def drawCityspawn(city, json_config):
     
     text = f"{spawn_year}{conditional} \n {City_name} \n {iPopulation} pop, {iUnits} unit(s)"
     
-    path_art = INPUT_PATH.parent.parent.parent/ "Assets/Art/interface/buttons/actions/foundcity.dds"
+    path_art = button_Lookup["art/interface/buttons/actions/foundcity.dds"]
     old_img = Image.open(path_art)
-    new_path = OUTPUT_PATH / "Assets/Art/Interface/Buttons/" / f"{Path(path_art).stem}_cropped.webp"
+    new_path = OUTPUT_BUTTONS_PATH / f"{Path(path_art).stem}_cropped.webp"
     if old_img.size == (64,64):
         img = old_img.crop((3,3,60,60))
         img.save(new_path, lossless=True)

@@ -3,7 +3,7 @@ from fileinput import filename
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-from config import OUTPUT_PATH, PLOT_SIZE_PX
+from config import OUTPUT_PATH, OUTPUT_LAYERS_PATH, PLOT_SIZE_PX
 
 lLocations = [
     {"DisplayText": "American Congress Claims", 
@@ -74,8 +74,8 @@ def DrawUHVMaps(json_config):
         img, offset = crop_image_to_content(img)  # Crop to content
         offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
-        filename = f"maps/layers/Locations/{display_text.replace(" ", "_")}"
-        image_path = OUTPUT_PATH / f"{filename}.webp"
+        filename = f"{display_text.replace(" ", "_")}"
+        image_path = OUTPUT_LAYERS_PATH / "Locations" / f"{filename}.webp"
         img.save(image_path)
 
         add_layer_to_MapObject_config(config_list = json_config,

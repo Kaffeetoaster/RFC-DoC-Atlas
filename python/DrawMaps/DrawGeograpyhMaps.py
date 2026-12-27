@@ -1,7 +1,7 @@
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-from config import OUTPUT_PATH
+from config import OUTPUT_PATH, OUTPUT_LAYERS_PATH
 
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -117,7 +117,7 @@ def DrawRegionMap(json_config, region_type, bOnlyLand, tile_size, line_strength)
             filename = "region_land.webp"
         else:
             filename = "region_water.webp"
-    img_path = OUTPUT_PATH / f"maps/layers/Geography/{filename}"
+    img_path = OUTPUT_LAYERS_PATH / "Geography" / filename
     img.save(img_path, "WEBP", quality=80, method=6)  # Save as WebP with good compression
 
     

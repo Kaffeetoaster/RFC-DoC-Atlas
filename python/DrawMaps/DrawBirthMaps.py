@@ -1,7 +1,7 @@
 from python.consts import *
 from python.helper.helper import *
 from python.helper.DrawHelper import *
-from config import PLOT_SIZE_PX, OUTPUT_PATH
+from config import PLOT_SIZE_PX, OUTPUT_PATH, OUTPUT_LAYERS_PATH
 
 
 
@@ -55,7 +55,7 @@ def draw_birth_map(json_config, iCiv, area, exceptions, folder,line_width, iPeri
     img, offset = crop_image_to_content(img)  # Crop to content
     offset = (offset[0] // PLOT_SIZE_PX, offset[1] // PLOT_SIZE_PX)
 
-    image_path = OUTPUT_PATH / folder / f"{filename}.webp"
+    image_path = OUTPUT_LAYERS_PATH / folder / f"{filename}.webp"
     img.save(image_path)
 
     add_layer_to_MapObject_config(config_list = json_config,
@@ -70,21 +70,21 @@ def draw_birth_map(json_config, iCiv, area, exceptions, folder,line_width, iPeri
 def DrawBirthMaps(layers_config):
     for iCiv in range(iNumCivs):
         if iCiv in dBirthArea:
-            draw_birth_map(layers_config, iCiv, dBirthArea[iCiv], dBirthAreaExceptions.get(iCiv, []), "maps/layers/Spawns", line_width=3)
+            draw_birth_map(layers_config, iCiv, dBirthArea[iCiv], dBirthAreaExceptions.get(iCiv, []), "Spawns", line_width=3)
         else:
             if iCiv in dCoreArea:
-                draw_birth_map(layers_config, iCiv, dCoreArea[iCiv], dCoreAreaExceptions.get(iCiv, []), "maps/layers/Spawns", line_width=3)
+                draw_birth_map(layers_config, iCiv, dCoreArea[iCiv], dCoreAreaExceptions.get(iCiv, []), "Spawns", line_width=3)
                 
         for iPeriod in dCivPeriods.get(iCiv, []):
             if iPeriod in dPeriodCoreArea:
-                draw_birth_map(layers_config, iCiv, dPeriodCoreArea[iPeriod], dPeriodCoreAreaExceptions.get(iPeriod, []), "maps/layers/Spawns/Periods", 3,iPeriod)
+                draw_birth_map(layers_config, iCiv, dPeriodCoreArea[iPeriod], dPeriodCoreAreaExceptions.get(iPeriod, []), "Spawns/Periods", 3,iPeriod)
             
             if iPeriod in dPeriodRespawnArea:
-                draw_birth_map(layers_config, iCiv, dPeriodRespawnArea[iPeriod], dPeriodRespawnAreaExceptions.get(iPeriod, []), "maps/layers/Spawns/Respawns", 7,iPeriod, respawn=True)
+                draw_birth_map(layers_config, iCiv, dPeriodRespawnArea[iPeriod], dPeriodRespawnAreaExceptions.get(iPeriod, []), "Spawns/Respawns", 7,iPeriod, respawn=True)
             
             
         if iCiv in dExtendedBirthArea:
-            draw_birth_map(layers_config, iCiv, dExtendedBirthArea[iCiv], dExtendedBirthAreaExceptions.get(iCiv, []), "maps/layers/Spawns/Extended", line_width=5,extendedCore=True)
+            draw_birth_map(layers_config, iCiv, dExtendedBirthArea[iCiv], dExtendedBirthAreaExceptions.get(iCiv, []), "Spawns/Extended", line_width=5,extendedCore=True)
         
         if iCiv in dRespawnArea:
-            draw_birth_map(layers_config, iCiv, dRespawnArea[iCiv], dRespawnAreaExceptions.get(iCiv, []), "maps/layers/Spawns/Respawns", line_width=7, respawn=True)
+            draw_birth_map(layers_config, iCiv, dRespawnArea[iCiv], dRespawnAreaExceptions.get(iCiv, []), "Spawns/Respawns", line_width=7, respawn=True)

@@ -1,6 +1,6 @@
 from python.helper.helper import *
 from python.consts import *
-from config import OUTPUT_PATH, PLOT_SIZE_PX
+from config import OUTPUT_PATH, OUTPUT_LAYERS_PATH, PLOT_SIZE_PX
 
 from PIL import Image
 from pathlib import Path
@@ -43,7 +43,7 @@ def draw_religion_map(iReligion, json_config):
 	
 	w,h = image.size
 	image = image.resize((w * PLOT_SIZE_PX, h * PLOT_SIZE_PX), resample=Image.Resampling.NEAREST)
-	image_path = OUTPUT_PATH / "maps/layers/Religions" / f"{display_name}.webp"
+	image_path = OUTPUT_LAYERS_PATH / "Religions" / f"{display_name}.webp"
 	image.save(image_path, "WEBP", quality=80, method=6)  # Save as WebP with good compression
 
 	add_layer_to_MapObject_config(json_config, "Religions", display_name, Path(image_path).relative_to(OUTPUT_PATH), image.size, time_frame= None, offset = offset)

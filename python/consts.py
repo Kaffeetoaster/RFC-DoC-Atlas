@@ -115,27 +115,12 @@ dPlayerColorXML = parse_xml_file(config.INPUT_PATH / "Assets/XML/Interface/CIV4P
 
 # Text
 dTextXML = {}
-for file in Path(config.INPUT_PATH.parent.parent.parent / "Assets/XML/Text").glob("*.xml"):
-    dTextXML_temp= parse_xml_file(file)
-    dTextXML |= dTextXML_temp
-    print(f"Loaded {len(dTextXML_temp)} Text XML entries from {file.name}")
-
-# load Warlords text
-for file in Path(config.INPUT_PATH.parent.parent.parent / "Warlords/Assets/XML/Text").glob("*.xml"):
-    dTextXML_temp= parse_xml_file(file)
-    dTextXML |= dTextXML_temp
-    print(f"Loaded {len(dTextXML_temp)} Warlords Text XML entries from {file.name}")
-
-# load Beyond the Sword text
-for file in Path(config.INPUT_PATH.parent.parent.parent / "Beyond the Sword/Assets/XML/Text").glob("*.xml"):   
-    dTextXML_temp= parse_xml_file(file)
-    dTextXML |= dTextXML_temp
-    print(f"Loaded {len(dTextXML_temp)} Beyond the Sword Text XML entries from {file.name}") 
-
-for file in Path(config.INPUT_PATH / "Assets/XML/Text").glob("*.xml"):
-    dTextXML_temp= parse_xml_file(file)
-    dTextXML |= dTextXML_temp
-    print(f"Loaded {len(dTextXML_temp)} Text XML entries from {file.name}")
+# load text in the game's load order (basegame, Warlords, BTS, mod), later entries override earlier ones
+for asset_path in config.ASSET_PATHS:
+    for file in Path(asset_path / "XML/Text").glob("*.xml"):
+        dTextXML_temp= parse_xml_file(file)
+        dTextXML |= dTextXML_temp
+        print(f"Loaded {len(dTextXML_temp)} Text XML entries from {file.relative_to(config.GAME_PATH) if file.is_relative_to(config.GAME_PATH) else file}")
     
 
 for file in Path(config.INPUT_PATH / "Assets/XML/Text/DynamicNames").glob("*.xml"):
@@ -143,16 +128,19 @@ for file in Path(config.INPUT_PATH / "Assets/XML/Text/DynamicNames").glob("*.xml
     dTextXML |= dTextXML_temp
     print(f"Loaded {len(dTextXML_temp)} Dynamic Names Text XML entries from {file.name}")
 
+### lookup table for all button files (basegame, Warlords, BTS, mod), used for loading the buttons
+button_Lookup = buildButtonLookup()
+
 ### load xml resource infos and convert images to webp for web usage
-update_all_infos(LBonusXML, dArtXML, dTextXML)
-update_all_infos(LFeatureXML, dArtXML, dTextXML)
-update_all_infos(LTerrainXML, dArtXML, dTextXML)
-update_all_infos(LCivXML, dArtXML, dTextXML,dPlayerColorXML, dColorXML)
-update_all_infos(LUnitXML, dArtXML, dTextXML)
-update_all_infos(LPromotionXML, dArtXML, dTextXML)
+update_all_infos(LBonusXML, dArtXML, dTextXML, button_Lookup)
+update_all_infos(LFeatureXML, dArtXML, dTextXML, button_Lookup)
+update_all_infos(LTerrainXML, dArtXML, dTextXML, button_Lookup)
+update_all_infos(LCivXML, dArtXML, dTextXML, button_Lookup, dPlayerColorXML, dColorXML)
+update_all_infos(LUnitXML, dArtXML, dTextXML, button_Lookup)
+update_all_infos(LPromotionXML, dArtXML, dTextXML, button_Lookup)
 
 # Religions dont have an ARTDefineTag, the Path to the Button is in the ReligionXML itself.
-update_all_infos(LReligionXML, dArtXML, dTextXML)
+update_all_infos(LReligionXML, dArtXML, dTextXML, button_Lookup)
 
 
 

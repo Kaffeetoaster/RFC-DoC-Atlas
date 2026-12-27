@@ -84,14 +84,8 @@ def buildButtonLookup():
     
     Result should be a mapping of relative button path to exact file path.
     """
-    paths = [
-            config.INPUT_PATH.parent.parent.parent / "Assets" , # basegame
-            config.INPUT_PATH.parent.parent.parent / "Warlords/Assets", # Warlords
-            config.INPUT_PATH.parent.parent / "Assets", # BTS
-            config.INPUT_PATH / "Assets", # Mod
-        ]
     dict_buttonLookup = {}
-    for path in paths:
+    for path in config.ASSET_PATHS: # basegame, Warlords, BTS, mod
         for file in path.rglob("*.dds"):
             relative_path = file.relative_to(path)
             dict_buttonLookup[str(relative_path).lower()] = str(file)
@@ -119,7 +113,7 @@ def convert_button_image(button_info, buttonLookup, new_filename):
     
     if button_info == "" or button_info is None or button_info == []:
         logger.warning(f"No button info for {new_filename}, skipping image conversion.")
-        return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.webp"
+        return config.OUTPUT_BUTTONS_PATH / "Deletion.webp"
     
     
     if len(button_info)==5: # atlas info with leading comma   
@@ -139,7 +133,7 @@ def convert_button_image(button_info, buttonLookup, new_filename):
         file_path = Path(button_info).with_suffix(".webp")
     else:
         logger.warning(f"Unknown button format for {button_info}, skipping image conversion.")
-        return config.OUTPUT_PATH / "Assets/Art/Interface/Buttons" / "Deletion.webp"
+        return config.OUTPUT_BUTTONS_PATH / "Deletion.webp"
 
     if type(button_info_short) is list:
         # load button from atlas
@@ -154,7 +148,7 @@ def convert_button_image(button_info, buttonLookup, new_filename):
             return ""
         img = Image.open(absolute_button_path)
 
-    output_path = config.OUTPUT_PATH / f"Assets/Art/Interface/Buttons/{new_filename}.webp"
+    output_path = config.OUTPUT_BUTTONS_PATH / f"{new_filename}.webp"
     img.save(output_path, lossless=True)
     return output_path
 
@@ -226,9 +220,8 @@ def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerC
     
     
 
-def update_all_infos(LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML = None, dColorXML= None):
+def update_all_infos(LGameObjectXML, dArtXML, dTextXML, button_Lookup, dPlayerColorXML = None, dColorXML= None):
     # iteriere über alle Objecte (civs, religions, boni, etc.) aus der LGameObjectXML und extrahiere die Infos für alle Objecte
     # das erste object hat die ID 0, die zweite die ID 1 etc.
-    button_Lookup = buildButtonLookup()
     for iObject, dObject_info in enumerate(LGameObjectXML):
         update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerColorXML, dColorXML, button_Lookup)

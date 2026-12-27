@@ -2,7 +2,7 @@ from python.consts import *
 from python.helper.helper import *
 from python.Import.load_csv import *
 
-from config import PLOT_SIZE_PX, INPUT_PATH, OUTPUT_PATH
+from config import PLOT_SIZE_PX, INPUT_PATH, OUTPUT_PATH, OUTPUT_LAYERS_PATH
 
 
 import os
@@ -126,7 +126,7 @@ def draw_stability_map(civ_name, period_name, values, json_config):
 	else:
 		filename = civ_name.replace(' ', '_')
 	
-	image_path = OUTPUT_PATH / "maps/layers/Stability" / f"{filename}.webp"
+	image_path = OUTPUT_LAYERS_PATH / "Stability" / f"{filename}.webp"
 	#print(image_path)
 	image.save(image_path)
 	add_layer_to_MapObject_config(json_config, category="Birth and Stability", subcategory=display_name, image_path=Path(image_path).relative_to(OUTPUT_PATH), image_size=image.size, offset=offset)

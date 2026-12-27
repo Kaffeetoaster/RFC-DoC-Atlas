@@ -27,7 +27,7 @@ def DrawCultureMap(layers_config, scenario_name):
 	
 	w,h = image.size
 	image = image.resize((int(w * PLOT_SIZE_PX), int(h * PLOT_SIZE_PX)), resample=Image.Resampling.NEAREST)
-	image_path = config.OUTPUT_PATH / "maps/layers/Culture" / f"{scenario_name}.webp"
+	image_path = config.OUTPUT_LAYERS_PATH / "Culture" / f"{scenario_name}.webp"
 	image.save(image_path, "WEBP", quality=80, method=6)  # Save as WebP with good compression
 	
 	add_layer_to_MapObject_config(layers_config, category="Scenario Culture", subcategory=display_name, image_path=Path(image_path).relative_to(config.OUTPUT_PATH), image_size=image.size, offset=offset)
