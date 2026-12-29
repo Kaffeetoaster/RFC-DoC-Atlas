@@ -20,6 +20,7 @@ from python.DrawMaps.CreateTooltipInfo import *
 from config import OUTPUT_PATH, PLOT_DIM_X, PLOT_DIM_Y, PLOT_SIZE_PX, MAP_TILE_SIZE_PX, MAP_DIM_X, MAP_DIM_Y, ZOOM_LEVEL_FACTORS
 import json
 import logging
+import sys
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, filename="logs/main.log", filemode="w", format="%(asctime)s - %(levelname)s - %(message)s")
@@ -78,34 +79,26 @@ if __name__ == "__main__":
         output_path=OUTPUT_PATH / "maps/tile_outline_cropped.webp",
         json_config = MapObjects_config
     )
+Maps_to_draw = [
+    ("Stability", DrawStabilityMaps),
+    ("Religion", DrawReligionMaps),
+    ("Birth", DrawBirthMaps), ### Draw Birth Maps, extended Birth and Respawn too ### 
+    ("Resources", draw_tile_markers), ## Draw Resource and Feature and Terrain spawns and despawns ###
+    ("City Spawns", drawCitySpawns),
+    ("Barbarian Spawns", drawBarbarianSpawns),
+    ("Geography", DrawGeographyMaps),
+    ("UHV", DrawUHVMaps),
+    ("Scenario Culture", DrawScenarioCultureMaps)
+]
 
+failed = []
 
-### Draw Stab Maps ###
-    measure(DrawStabilityMaps, MapObjects_config)
-
-## Draw Religion Maps ###
-    measure(DrawReligionMaps, MapObjects_config)
-
-### Draw Birth Maps, extended Birth and Respawn too ### 
-    measure(DrawBirthMaps, MapObjects_config)
-
-## Draw Resource and Feature and Terrain spawns and despawns ###
-    measure(draw_tile_markers, MapObjects_config)
-
-### Draw City Spawns ###
-    measure(drawCitySpawns, MapObjects_config)
-    
-## Draw Barbarian Spawns ###
-    measure(drawBarbarianSpawns, MapObjects_config)    
-
-### Draw Geography ###
-    measure(DrawGeographyMaps, MapObjects_config)
-    
-### Draw UHV Maps ###
-    measure(DrawUHVMaps, MapObjects_config)
-
-### Draw Scenario Culture Maps ###
-    measure(DrawScenarioCultureMaps, MapObjects_config)
+for name, func in Maps_to_draw:
+    try:
+        measure(func, MapObjects_config)
+    except Exception as e:
+        logger.error(f"Error occurred while drawing {name}: {e}")
+        failed.append(name)
 
 ### dump tooltip info for map interactivity ###
     measure(create_tooltip_info)
@@ -118,7 +111,11 @@ if __name__ == "__main__":
         json.dump(MapObjects_config, f, indent=2)
 
 
+## print summary
 
+if failed:
+    logger.error(f"Failed to draw the following maps: {', '.join(failed)}")
+    sys.exit(1)
 
 
 
