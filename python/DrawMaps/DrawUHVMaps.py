@@ -5,43 +5,44 @@ from python.helper.helper import *
 from python.helper.DrawHelper import *
 from config import OUTPUT_PATH, OUTPUT_LAYERS_PATH, PLOT_SIZE_PX
 
-lLocations = [
-    {"DisplayText": "American Congress Claims", 
-     "Area": tAmericanClaims, 
-     "Exceptions": lAmericanClaimsExceptions, 
-     "Civ": iAmerica},
+# still infos from the basegame
+# lLocations = [
+#     {"DisplayText": "American Congress Claims", 
+#      "Area": tAmericanClaims, 
+#      "Exceptions": lAmericanClaimsExceptions, 
+#      "Civ": iAmerica},
     
-    {"DisplayText": "Newfoundland (Congress)", 
-     "Area": tNewfoundland, 
-     "Exceptions": [], 
-     "Civ": iCanada},
+#     {"DisplayText": "Newfoundland (Congress)", 
+#      "Area": tNewfoundland, 
+#      "Exceptions": [], 
+#      "Civ": iCanada},
     
-    # probably doesnt make sense to remove the terrain execptions here, hm.
-    {"DisplayText": "Mesoamerican Contact Zone", "Area": tMesoamericanContactZone, "Exceptions": lContactZoneExceptions, "Civ": -1, "ignore_terrain_exceptions": True},
-    {"DisplayText": "Andean Contact Zone", "Area": tAndeanContactZone, "Exceptions": lContactZoneExceptions, "Civ": -1, "ignore_terrain_exceptions": True},
+#     probably doesnt make sense to remove the terrain execptions here, hm.
+#     {"DisplayText": "Mesoamerican Contact Zone", "Area": tMesoamericanContactZone, "Exceptions": lContactZoneExceptions, "Civ": -1, "ignore_terrain_exceptions": True},
+#     {"DisplayText": "Andean Contact Zone", "Area": tAndeanContactZone, "Exceptions": lContactZoneExceptions, "Civ": -1, "ignore_terrain_exceptions": True},
     
-    # are lists instead of area tuples, maybe write a function that converts this list to an area and (alot of) exceptions
-    {"DisplayText": "Macedonian Road", "Area": convert_list_to_area_and_exceptions(lMacedonianRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lMacedonianRoad)[1], "Civ": -1},
-    {"DisplayText": "Silk Route", "Area": convert_list_to_area_and_exceptions(lSilkRoute)[0], "Exceptions": convert_list_to_area_and_exceptions(lSilkRoute)[1], "Civ": -1},
-    {"DisplayText": "Kushan Road", "Area": convert_list_to_area_and_exceptions(lKushanRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lKushanRoad)[1], "Civ": -1},
-    {"DisplayText": "Hejaz Road", "Area": convert_list_to_area_and_exceptions(lHejazRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lHejazRoad)[1], "Civ": -1},
+#     are lists instead of area tuples, maybe write a function that converts this list to an area and (alot of) exceptions
+#     {"DisplayText": "Macedonian Road", "Area": convert_list_to_area_and_exceptions(lMacedonianRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lMacedonianRoad)[1], "Civ": -1},
+#     {"DisplayText": "Silk Route", "Area": convert_list_to_area_and_exceptions(lSilkRoute)[0], "Exceptions": convert_list_to_area_and_exceptions(lSilkRoute)[1], "Civ": -1},
+#     {"DisplayText": "Kushan Road", "Area": convert_list_to_area_and_exceptions(lKushanRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lKushanRoad)[1], "Civ": -1},
+#     {"DisplayText": "Hejaz Road", "Area": convert_list_to_area_and_exceptions(lHejazRoad)[0], "Exceptions": convert_list_to_area_and_exceptions(lHejazRoad)[1], "Civ": -1},
     
-    {"DisplayText": "Phoenician Italy", "Area": tPhoenicianItaly, "Exceptions": lPhoenicianItalyExceptions, "Civ": iPhoenicia},
-    {"DisplayText": "Hawaii for Polynesia", "Area": tHawaii, "Exceptions": [], "Civ": iPolynesia},
-    {"DisplayText": "New Zealand east for Polynesia", "Area": tNewZealandEast, "Exceptions": [], "Civ": iPolynesia},
-    {"DisplayText": "New Zealand west for Polynesia", "Area": tNewZealandWest, "Exceptions": [], "Civ": iPolynesia},
-    {"DisplayText": "Marquesas for Polynesia", "Area": tMarquesas, "Exceptions": [], "Civ": iPolynesia},
-    {"DisplayText": "Easter Island for Polynesia", "Area": tEasterIsland, "Exceptions": [], "Civ": iPolynesia},
-    {"DisplayText": "Srivijaya for Tamils", "Area": tSrivijaya, "Exceptions": [], "Civ": iTamils},
-    {"DisplayText": "Andalusia for Byzantine", "Area": tAndalusia, "Exceptions": [], "Civ": iByzantium},
-    {"DisplayText": "Malaya for Malays", "Area": tMalaya, "Exceptions": [], "Civ": iMalays},
-    {"DisplayText": "West Africa for Moors", "Area": tWestAfrica, "Exceptions": [], "Civ": iMoors},
-    {"DisplayText": "Nile for Misr", "Area": tNile, "Exceptions": lNileExceptions, "Civ": iMisr},
-    {"DisplayText": "Sudan for Misr", "Area": tSudan, "Exceptions": lSudanExceptions, "Civ": iMisr},
-    {"DisplayText": "Dzungaria for Manchuria", "Area": tDzungaria, "Exceptions": lDzungariaExceptions, "Civ": iManchuria},
-    {"DisplayText": "Scandinavia for Germany", "Area": tScandinavia, "Exceptions": lScandinaviaExceptions, "Civ": iGermany},
-    {"DisplayText": "Canada", "Area": ((iCanadaWesternBorder, iCanadaSouthernBorder), (iCanadaEasternBorder, 79)), "Exceptions": [], "Civ": iCanada}
-]
+#     {"DisplayText": "Phoenician Italy", "Area": tPhoenicianItaly, "Exceptions": lPhoenicianItalyExceptions, "Civ": iPhoenicia},
+#     {"DisplayText": "Hawaii for Polynesia", "Area": tHawaii, "Exceptions": [], "Civ": iPolynesia},
+#     {"DisplayText": "New Zealand east for Polynesia", "Area": tNewZealandEast, "Exceptions": [], "Civ": iPolynesia},
+#     {"DisplayText": "New Zealand west for Polynesia", "Area": tNewZealandWest, "Exceptions": [], "Civ": iPolynesia},
+#     {"DisplayText": "Marquesas for Polynesia", "Area": tMarquesas, "Exceptions": [], "Civ": iPolynesia},
+#     {"DisplayText": "Easter Island for Polynesia", "Area": tEasterIsland, "Exceptions": [], "Civ": iPolynesia},
+#     {"DisplayText": "Srivijaya for Tamils", "Area": tSrivijaya, "Exceptions": [], "Civ": iTamils},
+#     {"DisplayText": "Andalusia for Byzantine", "Area": tAndalusia, "Exceptions": [], "Civ": iByzantium},
+#     {"DisplayText": "Malaya for Malays", "Area": tMalaya, "Exceptions": [], "Civ": iMalays},
+#     {"DisplayText": "West Africa for Moors", "Area": tWestAfrica, "Exceptions": [], "Civ": iMoors},
+#     {"DisplayText": "Nile for Misr", "Area": tNile, "Exceptions": lNileExceptions, "Civ": iMisr},
+#     {"DisplayText": "Sudan for Misr", "Area": tSudan, "Exceptions": lSudanExceptions, "Civ": iMisr},
+#     {"DisplayText": "Dzungaria for Manchuria", "Area": tDzungaria, "Exceptions": lDzungariaExceptions, "Civ": iManchuria},
+#     {"DisplayText": "Scandinavia for Germany", "Area": tScandinavia, "Exceptions": lScandinaviaExceptions, "Civ": iGermany},
+#     {"DisplayText": "Canada", "Area": ((iCanadaWesternBorder, iCanadaSouthernBorder), (iCanadaEasternBorder, 79)), "Exceptions": [], "Civ": iCanada}
+# ]
 
 
 
