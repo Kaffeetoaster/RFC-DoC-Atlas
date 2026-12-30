@@ -56,7 +56,7 @@ def iterate_civ_map(iCiv):
 
 
 def iterate_period_map(iCiv, iPeriod):
-	period_name = dPeriodNames[iPeriod]
+	period_name = dPeriodNames.get(iPeriod, "")
 	civ_name = LCivXML[iCiv].get("ShortDescription")
 	civ_name = civ_name.replace(" ", "_")
 	settler_map = f"Settler/Period/{period_name}.csv"
@@ -140,7 +140,7 @@ def draw_stability_map_for_civ(iCiv,json_config):
 
 def draw_stability_map_for_period(iCiv, iPeriod, json_config):
 	civ_name = LCivXML[iCiv].get("ShortDescription")
-	period_name = dPeriodNames[iPeriod]
+	period_name = dPeriodNames.get(iPeriod, "")
 	values = iterate_period_map(iCiv, iPeriod)
 	
 	draw_stability_map(civ_name, period_name, values, json_config)
