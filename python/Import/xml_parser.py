@@ -166,10 +166,13 @@ def update_GameObject_infos(iObject, LGameObjectXML, dArtXML, dTextXML, dPlayerC
     ## update description in place to english name
     description_tag = LGameObjectXML[iObject]["Description"]
     text_info = dTextXML.get(description_tag, description_tag)
-    if text_info == description_tag:
-        text = description_tag
+    if isinstance(text_info, str):
+        text = text_info
     else:
-        text = text_info.get("English", description_tag) 
+        if isinstance(text_info, dict):
+            text = text_info.get("English", description_tag)
+            if isinstance(text, dict):
+                text = text.get("Text", description_tag)
     LGameObjectXML[iObject]["Description"] = text
     
     ## update short description. only civs have short descriptions, so check if it exists first
