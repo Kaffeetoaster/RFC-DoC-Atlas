@@ -79,40 +79,36 @@ if __name__ == "__main__":
         output_path=OUTPUT_PATH / "maps/tile_outline_cropped.webp",
         json_config = MapObjects_config
     )
-Maps_to_draw = [
-    ("Stability", DrawStabilityMaps),
-    ("Religion", DrawReligionMaps),
-    ("Birth", DrawBirthMaps), ### Draw Birth Maps, extended Birth and Respawn too ### 
-    ("Resources", draw_tile_markers), ## Draw Resource and Feature and Terrain spawns and despawns ###
-    ("City Spawns", drawCitySpawns),
-    ("Barbarian Spawns", drawBarbarianSpawns),
-    ("Geography", DrawGeographyMaps),
-    ("UHV", DrawUHVMaps),
-    ("Scenario Culture", DrawScenarioCultureMaps)
-]
+    Maps_to_draw = [
+        ("Stability", DrawStabilityMaps),
+        ("Religion", DrawReligionMaps),
+        ("Birth", DrawBirthMaps), ### Draw Birth Maps, extended Birth and Respawn too ### 
+        ("Resources", draw_tile_markers), ## Draw Resource and Feature and Terrain spawns and despawns ###
+        ("City Spawns", drawCitySpawns),
+        ("Barbarian Spawns", drawBarbarianSpawns),
+        ("Geography", DrawGeographyMaps),
+        ("UHV", DrawUHVMaps),
+        ("Scenario Culture", DrawScenarioCultureMaps)
+    ]
 
-failed = []
+    failed = []
 
-for name, func in Maps_to_draw:
-    try:
-        measure(func, MapObjects_config)
-    except Exception as e:
-        logger.error(f"Error occurred while drawing {name}: {e}")
-        failed.append(name)
+    for name, func in Maps_to_draw:
+        try:
+            measure(func, MapObjects_config)
+        except Exception as e:
+            logger.error(f"Error occurred while drawing {name}: {e}")
+            failed.append(name)
 
 ### dump tooltip info for map interactivity ###
     measure(create_tooltip_info)
-
-
 
 ### save json config files for map Objects ###
     
     with open(OUTPUT_PATH / "json/MapObjects.json", "w") as f:
         json.dump(MapObjects_config, f, indent=2)
 
-
 ## print summary
-
 if failed:
     logger.error(f"Failed to draw the following maps: {', '.join(failed)}")
     sys.exit(1)
