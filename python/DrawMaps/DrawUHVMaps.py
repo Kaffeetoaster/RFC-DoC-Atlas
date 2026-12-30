@@ -5,6 +5,7 @@ from python.helper.helper import *
 from python.helper.DrawHelper import *
 from config import OUTPUT_PATH, OUTPUT_LAYERS_PATH, PLOT_SIZE_PX
 
+lLocations = []
 # still infos from the basegame
 # lLocations = [
 #     {"DisplayText": "American Congress Claims", 
