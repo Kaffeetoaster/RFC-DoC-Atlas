@@ -23,7 +23,14 @@ import logging
 import sys
 
 logger = logging.getLogger(__name__)
-logging.basicConfig(level=logging.INFO, filename="logs/main.log", filemode="w", format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO,
+    handlers=[
+        logging.FileHandler("logs/main.log", mode="w", encoding="utf-8"),
+        logging.StreamHandler(),
+    ],
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
 
 
 
@@ -96,8 +103,8 @@ if __name__ == "__main__":
     for name, func in Maps_to_draw:
         try:
             measure(func, MapObjects_config)
-        except Exception as e:
-            logger.error(f"Error occurred while drawing {name}: {e}")
+        except Exception:
+            logger.exception("Error occurred while drawing %s", name)
             failed.append(name)
 
 ### dump tooltip info for map interactivity ###
